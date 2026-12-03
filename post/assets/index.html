@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17202A">
+  <title>2팀 자세 알림 장치</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="dots" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+      <span>2팀 · 자세 알림 장치</span>
+    </div>
+    <div class="top-actions">
+      <button id="sound" class="chip" type="button" aria-pressed="false" title="빨간불일 때 소리·진동">소리 꺼짐</button>
+      <span id="conn" class="chip off">연결 중…</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="card hero k-empty" aria-live="polite">
+      <div class="light" aria-label="LED 상태">
+        <i id="led-r"></i><i id="led-y"></i><i id="led-g"></i>
+      </div>
+      <div class="hero-text">
+        <h1 id="title">연결하고 있어요</h1>
+        <p id="hint">잠시만 기다려 주세요.</p>
+        <div id="meter" class="meter hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div id="meter-fill"></div>
+        </div>
+        <p id="meter-text" class="small"></p>
+      </div>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section id="avatar-card" class="card avatar-card">
+      <div class="avatar-head">
+        <h2>3D로 내 자세 보기</h2>
+        <div class="avatar-views" role="group" aria-label="보는 방향">
+          <button class="chip" type="button" data-view="three">비스듬히</button>
+          <button class="chip" type="button" data-view="front">정면</button>
+          <button class="chip" type="button" data-view="side">옆</button>
+          <button class="chip" type="button" data-view="top">위</button>
+          <button class="chip" type="button" id="v-auto" aria-pressed="false">360° 돌리기</button>
+          <button class="chip" type="button" id="v-ghost" aria-pressed="true">기준 자세 겹치기</button>
+        </div>
+      </div>
+      <div id="avatar3d" class="avatar3d" aria-label="지금 자세의 3D 모형. 끌어서 돌리고, 두 손가락이나 휠로 확대해요"></div>
+      <p class="avatar-foot"><span id="avatar-readout">사람이 보이면 3D로 보여 줘요</span><span class="small">끌어서 돌려 보세요 · 초록 반투명 = 기준 자세 · 빨간 원뿔 = 레이저가 보는 범위</span></p>
+      <p id="laser-readout" class="laser-line hidden"></p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>기준 자세와 지금 자세</h2>
+        <canvas id="pose" width="360" height="300" aria-label="기준 자세(점선)와 지금 자세(실선)"></canvas>
+        <p class="legend"><span class="sw base"></span>기준 자세 <span class="sw now"></span>지금</p>
+      </div>
+
+      <div class="card">
+        <h2>기준선까지 얼마나 왔나</h2>
+        <div class="gauge" data-key="forward"><span>목이 앞으로</span><div class="bar"><div class="fill"></div><div class="limit"></div></div><b>–</b></div>
+        <div class="gauge" data-key="down"><span>고개 숙임</span><div class="bar"><div class="fill"></div><div class="limit"></div></div><b>–</b></div>
+        <div class="gauge" data-key="side"><span>옆으로 기울기</span><div class="bar"><div class="fill"></div><div class="limit"></div></div><b>–</b></div>
+        <p class="small">세로선을 넘으면 경고예요. 5초 넘게 이어지면 빨간불이 켜져요.</p>
+      </div>
+
+      <div class="card">
+        <h2>지금 앉은 사람</h2>
+        <div class="stats">
+          <div><b id="s-seated">–</b><span>앉은 시간</span></div>
+          <div><b id="s-good">–</b><span>바른 자세 비율</span></div>
+          <div><b id="s-alerts">–</b><span>빨간불 횟수</span></div>
+          <div><b id="s-streak">–</b><span>가장 오래 바른 자세</span></div>
+        </div>
+        <h3>최근 3분</h3>
+        <div id="timeline" class="timeline" aria-label="최근 3분 자세 기록"></div>
+        <p class="small" id="distance"></p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="recal" class="btn" type="button">기준 자세 다시 잡기</button>
+    </div>
+    <footer class="small" id="foot">카메라 영상은 저장하거나 보내지 않아요. 점(관절 위치)만 씁니다.</footer>
+  </main>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script src="libs/arduino.js"></script>
+  <script src="avatar3d.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

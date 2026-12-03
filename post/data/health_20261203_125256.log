@@ -1,0 +1,5 @@
+2026-12-03T12:52:59+09:00 uptime=0.0min frames=1 fps=1.00 camera_fail=0 analysis_fail=0 distance_fail=0 led_fail=0 csv_fail=0 disk_free=17081MB
+2026-12-03T12:53:58+09:00 uptime=1.0min frames=70 fps=1.16 camera_fail=0 analysis_fail=0 distance_fail=0 led_fail=0 csv_fail=0 disk_free=17081MB
+2026-12-03T12:54:59+09:00 uptime=2.0min frames=141 fps=1.17 camera_fail=0 analysis_fail=0 distance_fail=0 led_fail=0 csv_fail=0 disk_free=17081MB
+2026-12-03T12:55:59+09:00 uptime=3.0min frames=212 fps=1.17 camera_fail=0 analysis_fail=0 distance_fail=0 led_fail=0 csv_fail=0 disk_free=17081MB
+2026-12-03T12:56:16+09:00 uptime=3.3min frames=233 fps=1.17 camera_fail=0 analysis_fail=0 distance_fail=0 led_fail=0 csv_fail=0 disk_free=17081MB
